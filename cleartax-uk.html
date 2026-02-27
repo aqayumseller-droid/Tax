@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaxBuddy — Tax Guidance for UK Business Owners</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #0b1f3a;
+    --navy2:   #102847;
+    --teal:    #0d9488;
+    --teal-lt: #14b8a6;
+    --gold:    #d97706;
+    --cream:   #faf8f4;
+    --warm:    #f0ebe2;
+    --border:  #e2ddd6;
+    --text:    #1a2635;
+    --muted:   #6b7a8d;
+    --red:     #dc2626;
+    --green:   #16a34a;
+    --amber:   #d97706;
+    --card:    #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* ═══ DISCLAIMER BANNER ═══ */
+  .disclaimer-banner {
+    background: var(--navy);
+    color: rgba(255,255,255,0.75);
+    font-size: 12px;
+    padding: 9px 24px;
+    text-align: center;
+    letter-spacing: 0.1px;
+    line-height: 1.5;
+  }
+  .disclaimer-banner strong { color: #fbbf24; font-weight: 600; }
+  .disclaimer-banner a { color: #93c5fd; text-decoration: underline; }
+
+  /* ═══ NAV ═══ */
+  nav {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 12px rgba(11,31,58,0.06);
+  }
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--teal); }
+  .nav-disclaimer {
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--warm);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-disclaimer::before { content: '⚠️'; font-size: 12px; }
+
+  /* ═══ HERO ═══ */
+  .hero {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy2) 100%);
+    padding: 72px 40px 100px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 800px 500px at 50% 100%, rgba(13,148,136,0.12), transparent);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 1; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 100px;
+    padding: 7px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.5px;
+    margin-bottom: 28px;
+  }
+  .hero-badge .dot { width: 7px; height: 7px; background: var(--teal-lt); border-radius: 50%; }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(34px, 5.5vw, 58px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    max-width: 740px;
+    margin: 0 auto 20px;
+  }
+  .hero h1 em { color: var(--teal-lt); font-style: normal; }
+
+  .hero-sub {
+    color: rgba(255,255,255,0.6);
+    font-size: 17px;
+    font-weight: 300;
+    max-width: 520px;
+    margin: 0 auto 20px;
+    line-height: 1.7;
+  }
+
+  .hero-legal-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(217,119,6,0.15);
+    border: 1px solid rgba(217,119,6,0.3);
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 12px;
+    color: #fcd34d;
+    margin-top: 4px;
+    max-width: 560px;
+    text-align: left;
+    line-height: 1.5;
+  }
+  .hero-legal-note strong { font-weight: 600; }
+
+  /* ═══ FORM CARD ═══ */
+  .form-wrap {
+    max-width: 800px;
+    margin: -48px auto 0;
+    padding: 0 24px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .form-card {
+    background: var(--card);
+    border-radius: 22px;
+    box-shadow: 0 24px 80px rgba(11,31,58,0.14);
+    overflow: hidden;
+  }
+
+  .form-header {
+    padding: 32px 40px 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .form-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .form-header p { font-size: 13px; color: var(--muted); }
+  .step-count {
+    background: var(--warm);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .step-count span { color: var(--teal); font-size: 18px; font-weight: 700; }
+
+  .form-body { padding: 28px 40px 36px; }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .fg-full { grid-column: 1 / -1; }
+
+  .field { display: flex; flex-direction: column; gap: 7px; }
+  label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  .field-hint { font-size: 11px; color: var(--muted); font-weight: 400; text-transform: none; margin-top: -4px; }
+
+  select, .income-wrap input, .text-input {
+    padding: 13px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.18s, background 0.18s;
+    width: 100%;
+  }
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%236b7a8d' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 42px;
+  }
+  select:focus, .income-wrap input:focus, .text-input:focus {
+    border-color: var(--teal);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(13,148,136,0.1);
+  }
+  .income-wrap { position: relative; }
+  .income-wrap::before {
+    content: '£';
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 500;
+    pointer-events: none;
+  }
+  .income-wrap input { padding-left: 30px; }
+
+  .vat-hint {
+    grid-column: 1 / -1;
+    background: var(--warm);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: none;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .vat-hint.show { display: flex; }
+  .vat-hint::before { content: 'ℹ️'; flex-shrink: 0; }
+
+  .cta-row { display: flex; flex-direction: column; gap: 12px; }
+
+  .btn-primary {
+    width: 100%;
+    padding: 17px;
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.12s;
+    letter-spacing: 0.2px;
+  }
+  .btn-primary:hover { background: var(--teal-lt); transform: translateY(-1px); }
+  .btn-primary:active { transform: none; }
+
+  .form-consent {
+    font-size: 11.5px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.6;
+  }
+  .form-consent strong { color: var(--gold); }
+
+  /* ═══ RESULTS ═══ */
+  .results-wrap {
+    max-width: 800px;
+    margin: 40px auto 60px;
+    padding: 0 24px;
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    animation: fadeUp 0.4s ease;
+  }
+  .results-wrap.show { display: flex; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Results top bar */
+  .results-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .results-topbar h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .biz-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .biz-pill {
+    background: var(--navy);
+    color: var(--teal-lt);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 100px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ─── INLINE DISCLAIMER BLOCK ─── */
+  .inline-disclaimer {
+    background: #fffbeb;
+    border: 1.5px solid #fcd34d;
+    border-radius: 14px;
+    padding: 18px 22px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .id-icon { font-size: 22px; flex-shrink: 0; }
+  .id-text h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #92400e;
+    margin-bottom: 5px;
+  }
+  .id-text p {
+    font-size: 12.5px;
+    color: #78350f;
+    line-height: 1.65;
+  }
+  .id-text a { color: #92400e; font-weight: 600; }
+
+  /* ─── ACCOUNTANT VERDICT ─── */
+  .acc-verdict {
+    border-radius: 16px;
+    padding: 22px 26px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    border: 1.5px solid;
+  }
+  .acc-verdict.can-diy {
+    background: #f0fdf4;
+    border-color: #86efac;
+  }
+  .acc-verdict.needs-acc {
+    background: #fff7ed;
+    border-color: #fdba74;
+  }
+  .av-icon { font-size: 36px; flex-shrink: 0; }
+  .av-text h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+  .can-diy .av-text h3 { color: #166534; }
+  .needs-acc .av-text h3 { color: #9a3412; }
+  .av-text p { font-size: 13.5px; line-height: 1.65; }
+  .can-diy .av-text p { color: #15803d; }
+  .needs-acc .av-text p { color: #c2410c; }
+  .av-note {
+    margin-top: 10px;
+    font-size: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    line-height: 1.5;
+  }
+  .can-diy .av-note { background: rgba(22,163,74,0.1); color: #166534; }
+  .needs-acc .av-note { background: rgba(194,65,12,0.1); color: #9a3412; }
+
+  /* ─── RESULT BLOCKS ─── */
+  .result-block {
+    background: var(--card);
+    border-radius: 18px;
+    box-shadow: 0 4px 20px rgba(11,31,58,0.07);
+    overflow: hidden;
+  }
+  .rb-head {
+    padding: 22px 28px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid var(--warm);
+  }
+  .rb-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .ic-teal { background: rgba(13,148,136,0.1); }
+  .ic-amber { background: rgba(217,119,6,0.1); }
+  .ic-blue  { background: rgba(37,99,235,0.1); }
+  .ic-navy  { background: rgba(11,31,58,0.08); }
+
+  .rb-head-text h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+  .rb-head-text p { font-size: 12px; color: var(--muted); }
+
+  .rb-tag {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 100px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .tag-green  { background: #dcfce7; color: #166534; }
+  .tag-amber  { background: #fef3c7; color: #92400e; }
+  .tag-red    { background: #fee2e2; color: #991b1b; }
+  .tag-blue   { background: #dbeafe; color: #1e40af; }
+
+  .rb-body { padding: 4px 0 8px; }
+
+  .item-row {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px 28px;
+    border-bottom: 1px solid var(--warm);
+    transition: background 0.15s;
+  }
+  .item-row:last-child { border-bottom: none; }
+  .item-row:hover { background: var(--cream); }
+
+  .item-num {
+    width: 26px; height: 26px;
+    border-radius: 8px;
+    background: var(--warm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    color: var(--muted);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* Step phase dividers */
+  .step-phase {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 28px 6px;
+    margin-top: 4px;
+  }
+  .step-phase:first-child { margin-top: 0; }
+  .step-phase-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+  .phase-first  { background: #dbeafe; color: #1e3a8a; }
+  .phase-setup  { background: #ede9fe; color: #4c1d95; }
+  .phase-annual { background: #dcfce7; color: #14532d; }
+  .phase-ongoing{ background: #fef9c3; color: #713f12; }
+  .phase-urgent { background: #fee2e2; color: #7f1d1d; }
+  .step-phase-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* Step connector line between items in same phase */
+  .item-row.has-connector { position: relative; }
+  .item-row.has-connector::before {
+    content: '';
+    position: absolute;
+    left: 41px;
+    top: -1px;
+    width: 2px;
+    height: 12px;
+    background: var(--border);
+  }
+  .item-content strong {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .item-content span {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .item-content .deadline {
+    display: inline-block;
+    margin-top: 6px;
+    background: #fef9c3;
+    color: #854d0e;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 6px;
+    letter-spacing: 0.3px;
+  }
+  .item-content .gov-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 5px;
+    font-size: 12px;
+    color: var(--teal);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .item-content .gov-link::after { content: ' ↗'; }
+  .item-content .gov-link:hover { text-decoration: underline; }
+
+  /* Funding items */
+  .funding-row {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px 28px;
+    border-bottom: 1px solid var(--warm);
+    transition: background 0.15s;
+  }
+  .funding-row:last-child { border-bottom: none; }
+  .funding-row:hover { background: var(--cream); }
+  .funding-badge {
+    flex-shrink: 0;
+    background: var(--navy);
+    color: var(--teal-lt);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 100px;
+    margin-top: 2px;
+    letter-spacing: 0.4px;
+  }
+  .funding-row strong { display: block; font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+  .funding-row span { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .funding-row a {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12px;
+    color: var(--teal);
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 5px;
+  }
+  .funding-row a:hover { text-decoration: underline; }
+  .funding-row a::after { content: '↗'; }
+
+  /* ─── ACCOUNTANTS COMING SOON BANNER ─── */
+  .acc-coming-soon {
+    margin: 0 20px 0;
+    background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+    border: 1.5px solid #bfdbfe;
+    border-radius: 14px;
+    padding: 18px 22px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .acc-coming-soon .cs-icon { font-size: 24px; flex-shrink: 0; }
+  .acc-coming-soon h4 { font-size: 14px; font-weight: 700; color: #1e3a8a; margin-bottom: 4px; }
+  .acc-coming-soon p  { font-size: 12.5px; color: #3730a3; line-height: 1.6; }
+  .acc-coming-soon strong { color: #1d4ed8; }
+
+  /* ─── LOCAL SEARCH CARD ─── */
+  .local-search-card {
+    margin: 16px 20px 4px;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .ls-top { display: flex; align-items: center; gap: 12px; }
+  .ls-icon {
+    width: 44px; height: 44px;
+    background: var(--navy);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .ls-title { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+  .ls-sub   { font-size: 12px; color: var(--muted); }
+  .ls-query {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ls-query::before { content: '🔍'; }
+  .ls-query strong { color: var(--teal); font-style: normal; }
+  .ls-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.18s, transform 0.12s;
+    align-self: flex-start;
+  }
+  .ls-btn:hover { background: var(--teal-lt); transform: translateY(-1px); }
+  .ls-btn::after { content: '↗'; }
+  .ls-tips {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.65;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .ls-tips strong { color: var(--text); }
+
+
+  .acc-disclaimer {
+    padding: 12px 20px 20px;
+    font-size: 11.5px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.6;
+    border-top: 1px solid var(--warm);
+  }
+  .acc-disclaimer strong { color: var(--gold); }
+
+  /* ─── FOOTER LEGAL ─── */
+  .legal-footer {
+    background: var(--navy);
+    padding: 40px 40px 32px;
+    margin-top: 40px;
+  }
+  .lf-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .lf-inner h4 {
+    font-family: 'Fraunces', serif;
+    color: rgba(255,255,255,0.9);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .lf-inner p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.8;
+    margin-bottom: 10px;
+  }
+  .lf-inner p:last-child { margin-bottom: 0; color: rgba(255,255,255,0.3); font-size: 11px; }
+  .lf-inner a { color: rgba(255,255,255,0.5); }
+
+  /* ═══ HOW IT WORKS STRIP ═══ */
+  .how-strip {
+    max-width: 800px;
+    margin: 60px auto 0;
+    padding: 0 24px;
+  }
+  .how-strip h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--navy);
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .how-strip .subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+  .how-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .how-step {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .how-num {
+    width: 36px; height: 36px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 16px;
+    margin: 0 auto 14px;
+  }
+  .how-step h4 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .how-step p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  @media (max-width: 620px) {
+    nav { padding: 0 16px; }
+    .form-header { padding: 24px 20px 0; flex-direction: column; }
+    .form-body { padding: 20px 20px 28px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .how-steps { grid-template-columns: 1fr; }
+    .hero { padding: 56px 20px 90px; }
+    .rb-head { padding: 18px 18px 14px; }
+    .item-row, .funding-row { padding: 14px 18px; }
+    .lf-inner { padding: 0; }
+    .legal-footer { padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ LEGAL DISCLAIMER TOP BANNER ══ -->
+<div class="disclaimer-banner">
+  <strong>⚠️ Guidance Only — Not Financial or Legal Advice.</strong>
+  This website provides general educational information about UK tax. It is not a substitute for professional advice from a qualified accountant or tax adviser.
+  Always verify requirements at <a href="https://www.gov.uk" target="_blank">gov.uk</a> or consult a professional before acting.
+</div>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="logo">Tax<span>Buddy</span></div>
+  <div class="nav-disclaimer">General guidance only — not financial advice</div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge"><div class="dot"></div> Free to use · No sign-up required</div>
+    <h1>UK business tax,<br><em>made simple</em></h1>
+    <p class="hero-sub">The government website is complicated. We're not. Tell us about your business and we'll show you exactly what you need to do, in plain, straightforward language.</p>
+    <div class="hero-legal-note">
+      <strong>Important:</strong> The information on this site is for general guidance only and does not constitute financial, tax, or legal advice. Your specific circumstances may differ. Always consult a qualified professional before making decisions.
+    </div>
+  </div>
+</div>
+
+<!-- ══ FORM ══ -->
+<div class="form-wrap">
+  <div class="form-card">
+    <div class="form-header">
+      <div>
+        <h2>Tell us about your business</h2>
+        <p>Answer 4 quick questions — we'll do the rest. No data is stored or shared.</p>
+      </div>
+      <div class="step-count"><span>4</span> quick questions</div>
+    </div>
+    <div class="form-body">
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="bizType">Business Structure</label>
+          <span class="field-hint">How is your business legally set up?</span>
+          <select id="bizType" onchange="checkVAT()">
+            <option value="">Choose your business type...</option>
+            <option value="sole_trader">Sole Trader</option>
+            <option value="limited">Limited Company (Ltd)</option>
+            <option value="partnership">Partnership</option>
+            <option value="llp">LLP — Limited Liability Partnership</option>
+            <option value="freelancer">Freelancer / Contractor</option>
+            <option value="cic">Community Interest Company (CIC)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="industry">Industry / Sector</label>
+          <span class="field-hint">What kind of business do you run?</span>
+          <select id="industry">
+            <option value="">Choose your industry...</option>
+            <option value="retail">Retail / E-commerce</option>
+            <option value="hospitality">Hospitality / Food & Drink</option>
+            <option value="tech">Technology / Software</option>
+            <option value="creative">Creative / Media / Design</option>
+            <option value="construction">Construction / Trades</option>
+            <option value="professional">Professional Services</option>
+            <option value="health">Health & Wellbeing</option>
+            <option value="manufacturing">Manufacturing</option>
+            <option value="agriculture">Agriculture / Farming</option>
+            <option value="other">Other / Not listed</option>
+          </select>
+        </div>
+
+        <div class="field fg-full">
+          <label for="income">Annual Turnover (estimated)</label>
+          <span class="field-hint">Your total business income before expenses — not profit. A rough estimate is fine.</span>
+          <div class="income-wrap">
+            <input type="number" id="income" placeholder="e.g. 35000" min="0" oninput="checkVAT()">
+          </div>
+        </div>
+
+        <div class="vat-hint fg-full" id="vatHint">
+          Your turnover is approaching or above the <strong>£90,000 VAT registration threshold</strong>. You may be legally required to register for VAT. We'll include this in your results.
+        </div>
+
+        <div class="field fg-full">
+          <label for="location">Your Location <span style="color:var(--teal);font-size:11px;font-weight:400;text-transform:none;letter-spacing:0">— helps us find accountants near you</span></label>
+          <span class="field-hint">Enter your town, city or postcode (e.g. Manchester, Bristol, SW1A 1AA)</span>
+          <input type="text" id="location" class="text-input" placeholder="e.g. Manchester, Bristol, SW1A 1AA">
+        </div>
+
+      </div>
+
+      <div class="cta-row">
+        <button class="btn-primary" onclick="showResults()">Show My Tax Checklist →</button>
+        <p class="form-consent">
+          <strong>⚠️ Reminder:</strong> Results are general guidance only. Tax rules can change and your circumstances may vary.
+          This tool does not replace advice from a qualified accountant or tax professional.
+          Always check <a href="https://www.gov.uk" target="_blank" style="color:var(--teal)">gov.uk</a> for the most up-to-date information.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HOW IT WORKS ══ -->
+<div class="how-strip">
+  <h2>How TaxBuddy works</h2>
+  <p class="subtitle">Three steps to get from confused to clear.</p>
+  <div class="how-steps">
+    <div class="how-step">
+      <div class="how-num">1</div>
+      <h4>Tell us your basics</h4>
+      <p>Business type, industry, and estimated turnover — that's all we need.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num">2</div>
+      <h4>Get your checklist</h4>
+      <p>We translate government requirements into plain, simple steps tailored to you.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num">3</div>
+      <h4>Know your next move</h4>
+      <p>See whether you can DIY or need an accountant — and find one if you do.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ RESULTS ══ -->
+<div class="results-wrap" id="results">
+
+  <!-- Top bar -->
+  <div class="results-topbar">
+    <h2>Your Personalised Checklist</h2>
+    <div class="biz-pills">
+      <span class="biz-pill" id="pillBiz"></span>
+      <span class="biz-pill" id="pillIncome"></span>
+      <span class="biz-pill" id="pillLocation" style="display:none;"></span>
+    </div>
+  </div>
+
+  <!-- Inline disclaimer -->
+  <div class="inline-disclaimer">
+    <div class="id-icon">⚠️</div>
+    <div class="id-text">
+      <h4>Important — Please Read Before Acting</h4>
+      <p>The information below is <strong>general guidance only</strong> and is not tailored financial, tax, or legal advice. Tax rules change and your personal situation may be different. TaxBuddy accepts no liability for decisions made based on this guidance. Before filing any returns or making any financial decisions, please verify all information at <a href="https://www.gov.uk" target="_blank">gov.uk</a> or consult a qualified accountant or tax adviser.</p>
+    </div>
+  </div>
+
+  <!-- Accountant verdict -->
+  <div class="acc-verdict" id="accVerdict">
+    <div class="av-icon" id="avIcon">✅</div>
+    <div class="av-text">
+      <h3 id="avTitle">You may be able to manage this yourself</h3>
+      <p id="avDesc">Based on the information provided, your tax affairs may be manageable without professional help. However, everyone's situation is different and the guidance below is general in nature.</p>
+      <div class="av-note" id="avNote">Even if you decide to DIY, we recommend having an accountant review your first return — many offer a one-off review for a fixed fee.</div>
+    </div>
+  </div>
+
+  <!-- Tax Returns -->
+  <div class="result-block">
+    <div class="rb-head">
+      <div class="rb-icon ic-teal">📋</div>
+      <div class="rb-head-text">
+        <h3>Tax Returns to File</h3>
+        <p>Listed in the order you need to complete them — do the earlier steps first</p>
+      </div>
+      <span class="rb-tag" id="taxTag">See below</span>
+    </div>
+    <div class="rb-body" id="taxBody"></div>
+  </div>
+
+  <!-- Formal Documents -->
+  <div class="result-block">
+    <div class="rb-head">
+      <div class="rb-icon ic-amber">📄</div>
+      <div class="rb-head-text">
+        <h3>Documents & Registrations</h3>
+        <p>Formal documents and registrations you need to have in place</p>
+      </div>
+      <span class="rb-tag tag-red">Required</span>
+    </div>
+    <div class="rb-body" id="docsBody"></div>
+  </div>
+
+  <!-- Funding -->
+  <div class="result-block">
+    <div class="rb-head">
+      <div class="rb-icon ic-blue">💰</div>
+      <div class="rb-head-text">
+        <h3>Government Funding & Grants</h3>
+        <p>Schemes you may be eligible for — always check current eligibility at gov.uk</p>
+      </div>
+      <span class="rb-tag tag-blue">Explore</span>
+    </div>
+    <div class="rb-body" id="fundingBody"></div>
+  </div>
+
+  <!-- Accountants -->
+  <div class="result-block">
+    <div class="rb-head">
+      <div class="rb-icon ic-navy">🤝</div>
+      <div class="rb-head-text">
+        <h3>Find a Local Accountant</h3>
+        <p>Accountants near you who can help with your business type</p>
+      </div>
+      <span class="rb-tag tag-amber">Near You</span>
+    </div>
+
+    <!-- Coming soon banner -->
+    <div class="acc-coming-soon" style="margin-top:20px;">
+      <div class="cs-icon">🚀</div>
+      <div>
+        <h4>Verified accountant partnerships — coming soon</h4>
+        <p>We're currently working on partnering with <strong>vetted, qualified accountants</strong> who specialise in businesses just like yours. Once live, we'll recommend specific firms by name, specialism, and location directly on this page. <strong>In the meantime</strong>, we've made it easy to find local accountants using Google — just click the button below.</p>
+      </div>
+    </div>
+
+    <!-- Local search card -->
+    <div class="local-search-card" id="localSearchCard">
+      <div class="ls-top">
+        <div class="ls-icon">📍</div>
+        <div>
+          <div class="ls-title">Search for accountants near you on Google Maps</div>
+          <div class="ls-sub">We'll build a tailored Maps search using your location, business type, and industry</div>
+        </div>
+      </div>
+      <div class="ls-query" id="lsQueryPreview">Your personalised Maps search will appear here once you submit the form above</div>
+      <a href="#" id="lsBtn" class="ls-btn" target="_blank" rel="noopener noreferrer">Open in Google Maps →</a>
+      <div class="ls-tips">
+        <strong>What to look for when choosing an accountant:</strong> Check they hold a recognised qualification — look for <strong>ICAEW</strong>, <strong>ACCA</strong>, or <strong>CIOT</strong> membership. Always get at least two quotes, ask if they have experience with your business type, and confirm their fees upfront. Initial consultations are usually free.
+      </div>
+    </div>
+
+    <div class="acc-disclaimer">
+      <strong>⚠️ Note:</strong> TaxBuddy does not endorse or vet any accountant found via Google search. Always verify qualifications, check reviews, and consult your own judgement before engaging any professional.
+    </div>
+  </div>
+
+  <!-- Bottom disclaimer -->
+  <div class="inline-disclaimer">
+    <div class="id-icon">📋</div>
+    <div class="id-text">
+      <h4>Before You Do Anything — Verify at gov.uk</h4>
+      <p>Tax deadlines, thresholds, and schemes change regularly. This checklist was last updated for the 2024/25 tax year but may not reflect the very latest rules. Always confirm requirements at <a href="https://www.gov.uk/topic/business-tax" target="_blank">gov.uk/topic/business-tax</a> or speak to a professional. TaxBuddy is a guidance service and does not accept responsibility for actions taken on the basis of this information.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ FOOTER LEGAL ══ -->
+<div class="legal-footer">
+  <div class="lf-inner">
+    <h4>Legal Disclaimer & Terms of Use</h4>
+    <p><strong style="color:rgba(255,255,255,0.7)">Not professional advice.</strong> TaxBuddy provides general educational information about UK tax for business owners. The information on this website does not constitute financial, tax, legal, or accounting advice. It is not a substitute for advice from a qualified and regulated professional who understands your specific circumstances.</p>
+    <p><strong style="color:rgba(255,255,255,0.7)">Accuracy & changes.</strong> While we make every effort to keep information up to date, UK tax law changes regularly, including at each Autumn Budget and Spring Statement. We cannot guarantee that all information is current, complete, or accurate at the time you read it. Always verify requirements directly with HMRC at <a href="https://www.gov.uk" target="_blank">gov.uk</a>.</p>
+    <p><strong style="color:rgba(255,255,255,0.7)">No liability.</strong> TaxBuddy accepts no liability for any loss, penalty, interest, or other consequence arising from reliance on the information provided on this website. You use this service entirely at your own risk.</p>
+    <p><strong style="color:rgba(255,255,255,0.7)">Accountant referrals.</strong> Accountant listings on this site are provided for information only. TaxBuddy does not endorse any specific firm and is not responsible for the quality of services provided by third parties. Always verify an accountant's qualifications and regulatory status before engaging them.</p>
+    <p>© 2025 TaxBuddy · Guidance tool only · <a href="#">Privacy Policy</a> · <a href="#">Terms of Use</a> · <a href="#">Contact</a></p>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────
+
+const profiles = {
+  sole_trader: {
+    label: 'Sole Trader',
+    needsAcc: false,
+    complexity: 'low',
+    taxes: [
+      { phase: 'setup',   phaseLabel: '① Do This First — One-Time Setup',      title: 'Register for Self Assessment',            desc: 'Before you can file anything, you must register with HMRC. You\'ll receive a Unique Taxpayer Reference (UTR) number by post — keep this safe, you\'ll need it every year.', deadline: 'By 5 October in your second year of trading', link: 'https://www.gov.uk/register-for-self-assessment', diy: true },
+      { phase: 'annual',  phaseLabel: '② Do Every Year — Annual Filing',        title: 'Self Assessment Tax Return (SA100)',       desc: 'Your main annual return. You\'ll report all your business income, deduct allowable expenses, and calculate how much tax you owe. You need your UTR from step 1 to do this.', deadline: 'Online: 31 January each year', link: 'https://www.gov.uk/self-assessment-tax-returns', diy: true },
+      { phase: 'annual',  phaseLabel: null,                                       title: 'Class 2 & Class 4 National Insurance',    desc: 'No separate form needed — this is calculated automatically inside your Self Assessment return. Class 2 is a flat weekly rate; Class 4 is a percentage of profits above the threshold.', deadline: 'Paid alongside Self Assessment (31 Jan)', link: 'https://www.gov.uk/self-employed-national-insurance-rates', diy: true },
+    ],
+    docs: [
+      { title: 'HMRC Self Assessment Registration', desc: 'Register online at gov.uk. Free. Takes about 10 minutes. You\'ll receive a UTR (Unique Taxpayer Reference) by post.' },
+      { title: 'Business Records', desc: 'You must keep records of all income and expenses for at least 5 years after the filing deadline. Receipts, invoices, bank statements.' },
+      { title: 'National Insurance Number', desc: 'Required for Self Assessment registration. Issued by DWP if you don\'t already have one.' },
+    ]
+  },
+  limited: {
+    label: 'Limited Company',
+    needsAcc: true,
+    complexity: 'high',
+    taxes: [
+      { phase: 'setup',   phaseLabel: '① Do This First — Company Setup with HMRC', title: 'Register for Corporation Tax',             desc: 'Within 3 months of starting to trade, you must register your company for Corporation Tax with HMRC. This is separate from registering the company at Companies House.', deadline: 'Within 3 months of trading', link: 'https://www.gov.uk/register-for-corporation-tax', diy: true },
+      { phase: 'setup',   phaseLabel: null,                                           title: 'Register as PAYE Employer (if paying salary)', desc: 'If you plan to pay yourself or any employees a salary through the company, you must register as an employer with HMRC before the first payday.', deadline: 'Before first payday', link: 'https://www.gov.uk/register-employer', diy: true },
+      { phase: 'yearend', phaseLabel: '② Do Each Year — Year-End Filings',        title: 'Prepare Statutory Accounts',              desc: 'Before you can file anything else, your accountant (or you) must prepare formal statutory accounts showing the company\'s financial position. These feed into the CT600 and Companies House filing.', deadline: 'Basis for all other filings', link: 'https://www.gov.uk/annual-accounts', diy: false },
+      { phase: 'yearend', phaseLabel: null,                                          title: 'Corporation Tax Payment',                 desc: 'Pay your Corporation Tax bill to HMRC. Currently 19–25% on profits. This is due before the CT600 filing deadline — don\'t leave it until the return deadline.', deadline: '9 months + 1 day after year end', link: 'https://www.gov.uk/pay-corporation-tax', diy: false },
+      { phase: 'yearend', phaseLabel: null,                                          title: 'Company Tax Return (CT600)',              desc: 'File the CT600 with HMRC along with your statutory accounts. This reports your profits and confirms the Corporation Tax calculation.', deadline: '12 months after year end', link: 'https://www.gov.uk/company-tax-returns', diy: false },
+      { phase: 'yearend', phaseLabel: null,                                          title: 'Annual Accounts (Companies House)',       desc: 'File your accounts at Companies House. For small companies this is a simplified version of your statutory accounts. This is a public filing.', deadline: '9 months after year end', link: 'https://www.gov.uk/file-your-company-annual-accounts', diy: false },
+      { phase: 'annual',  phaseLabel: '③ Also Every Year — As a Director',        title: 'Confirmation Statement (Companies House)', desc: 'A quick annual check confirming your company details (directors, shareholders, address) are correct. Takes about 10 minutes online.', deadline: 'Annually (due date shown in your Companies House account)', link: 'https://www.gov.uk/confirmation-statement', diy: true },
+      { phase: 'annual',  phaseLabel: null,                                          title: 'Director\'s Personal Self Assessment (SA100)', desc: 'As a director, you must also file a personal Self Assessment tax return covering any salary and dividends you took from the company.', deadline: '31 January each year', link: 'https://www.gov.uk/self-assessment-tax-returns', diy: true },
+    ],
+    docs: [
+      { title: 'Certificate of Incorporation', desc: 'Issued by Companies House when your company was registered. Keep this safe — you will need it for bank accounts, contracts, and more.' },
+      { title: 'Memorandum & Articles of Association', desc: 'Legal documents defining how your company is run. Created automatically when you register. Can be customised.' },
+      { title: 'Register as PAYE Employer', desc: 'Required if you pay yourself or any employees a salary through the company. Register with HMRC online.' },
+      { title: 'VAT Registration (if applicable)', desc: 'Mandatory if turnover exceeds £90,000. Voluntary registration is possible below this threshold and can have tax advantages.' },
+    ]
+  },
+  partnership: {
+    label: 'Partnership',
+    needsAcc: false,
+    complexity: 'medium',
+    taxes: [
+      { phase: 'setup',   phaseLabel: '① Do This First — Register the Partnership', title: 'Register the Partnership with HMRC',     desc: 'The nominated partner must register the partnership itself with HMRC as a separate step before any returns can be filed.', deadline: 'By 5 October in your second year of trading', link: 'https://www.gov.uk/set-up-business-partnership', diy: true },
+      { phase: 'setup',   phaseLabel: null,                                           title: 'Every Partner Registers for Self Assessment', desc: 'Each individual partner must also separately register with HMRC for their own Self Assessment and get their own UTR number.', deadline: 'By 5 October in your second year of trading', link: 'https://www.gov.uk/register-for-self-assessment', diy: true },
+      { phase: 'annual',  phaseLabel: '② Do Every Year — Annual Filing',             title: 'Partnership Tax Return (SA800)',          desc: 'Filed first by the nominated partner. This covers the whole partnership\'s income and expenses, and sets out each partner\'s profit share. Partners need this before filing their individual returns.', deadline: '31 January each year', link: 'https://www.gov.uk/find-sa-ready-made-software', diy: false },
+      { phase: 'annual',  phaseLabel: null,                                           title: 'Each Partner\'s Self Assessment (SA100)', desc: 'After the SA800 is filed, each partner files their own personal Self Assessment return covering their share of partnership profits and any other personal income.', deadline: '31 January each year', link: 'https://www.gov.uk/self-assessment-tax-returns', diy: true },
+    ],
+    docs: [
+      { title: 'Partnership Agreement', desc: 'Not legally required but strongly recommended. A written agreement sets out each partner\'s role, profit share, and what happens if someone leaves.' },
+      { title: 'Register Each Partner for Self Assessment', desc: 'Every partner must individually register with HMRC for Self Assessment and obtain their own UTR number.' },
+      { title: 'Register the Partnership with HMRC', desc: 'The partnership itself must also be registered with HMRC by the nominated partner.' },
+    ]
+  },
+  llp: {
+    label: 'LLP',
+    needsAcc: true,
+    complexity: 'high',
+    taxes: [
+      { phase: 'setup',   phaseLabel: '① Do This First — Register & Set Up',    title: 'Register Each Member for Self Assessment', desc: 'Every LLP member must individually register with HMRC for Self Assessment and obtain their own UTR number before any returns can be filed.', deadline: 'By 5 October in second year of trading', link: 'https://www.gov.uk/register-for-self-assessment', diy: true },
+      { phase: 'yearend', phaseLabel: '② Do Each Year — Year-End Filings',      title: 'Prepare Annual Accounts',                  desc: 'Your accountant must prepare the LLP\'s statutory accounts first — these are the basis for both the Companies House filing and the tax return.', deadline: 'Basis for all other filings', link: 'https://www.gov.uk/annual-accounts', diy: false },
+      { phase: 'yearend', phaseLabel: null,                                       title: 'Annual Accounts (Companies House)',         desc: 'LLPs must file accounts at Companies House each year, similar to a limited company. This is a public record.', deadline: '9 months after year end', link: 'https://www.gov.uk/file-your-company-annual-accounts', diy: false },
+      { phase: 'yearend', phaseLabel: null,                                       title: 'Partnership Tax Return (SA800)',            desc: 'Filed by the designated member once the accounts are prepared. Sets out how profits are allocated between members.', deadline: '31 January each year', link: 'https://www.gov.uk/find-sa-ready-made-software', diy: false },
+      { phase: 'annual',  phaseLabel: '③ Also Every Year — As a Member',        title: 'Each Member\'s Self Assessment (SA100)',   desc: 'After the SA800, each member files their own personal return for their share of LLP profits and any other income.', deadline: '31 January each year', link: 'https://www.gov.uk/self-assessment-tax-returns', diy: true },
+      { phase: 'annual',  phaseLabel: null,                                       title: 'Confirmation Statement (Companies House)', desc: 'Annual confirmation that LLP details at Companies House are correct. Quick to complete online.', deadline: 'Annually', link: 'https://www.gov.uk/confirmation-statement', diy: true },
+    ],
+    docs: [
+      { title: 'LLP Incorporation Certificate', desc: 'Issued by Companies House when your LLP was registered.' },
+      { title: 'LLP Agreement', desc: 'A legal agreement between members. Highly recommended to protect everyone involved and avoid disputes.' },
+      { title: 'Confirmation Statement', desc: 'Annual filing confirming your LLP details at Companies House are correct and up to date.' },
+    ]
+  },
+  freelancer: {
+    label: 'Freelancer',
+    needsAcc: false,
+    complexity: 'low',
+    taxes: [
+      { phase: 'setup',   phaseLabel: '① Do This First — One-Time Setup',       title: 'Register for Self Assessment',             desc: 'Register with HMRC before anything else. You\'ll get your UTR (Unique Taxpayer Reference) by post — this is your personal tax ID and you\'ll use it every year.', deadline: 'By 5 October in your second year of freelancing', link: 'https://www.gov.uk/register-for-self-assessment', diy: true },
+      { phase: 'annual',  phaseLabel: '② Do Every Year — Annual Filing',         title: 'Self Assessment Tax Return (SA100)',       desc: 'Your main annual return. Report all freelance income, deduct business expenses, and calculate your tax bill. Filed online via your HMRC Government Gateway account.', deadline: '31 January each year', link: 'https://www.gov.uk/self-assessment-tax-returns', diy: true },
+      { phase: 'ongoing', phaseLabel: '③ Check Per Contract — If Contracting',  title: 'IR35 Status Assessment',                   desc: 'If you operate through a limited company and work for clients who control how/when you work, IR35 tax rules may apply to your contract. This is complex and the consequences of getting it wrong are serious — always get professional advice for each contract.', deadline: 'Before starting each contract', link: 'https://www.gov.uk/guidance/understanding-off-payroll-working-ir35', diy: false },
+    ],
+    docs: [
+      { title: 'HMRC Self Assessment Registration', desc: 'Register by 5 October in your second year of freelancing. You\'ll receive a UTR number by post from HMRC.' },
+      { title: 'Client Contracts & Invoices', desc: 'Keep all client contracts and issued invoices for at least 5 years — HMRC can investigate past years.' },
+      { title: 'Expense Records', desc: 'Keep receipts for all business expenses (equipment, software, travel, office costs). These reduce your taxable profit.' },
+    ]
+  },
+  cic: {
+    label: 'Community Interest Company',
+    needsAcc: true,
+    complexity: 'high',
+    taxes: [
+      { phase: 'setup',   phaseLabel: '① Do This First — Register with HMRC',   title: 'Register for Corporation Tax',             desc: 'Within 3 months of your CIC starting to trade, register it for Corporation Tax with HMRC. This is separate from your Companies House and CIC Regulator registration.', deadline: 'Within 3 months of trading', link: 'https://www.gov.uk/register-for-corporation-tax', diy: true },
+      { phase: 'yearend', phaseLabel: '② Do Each Year — Year-End Filings',      title: 'Prepare Statutory Accounts',               desc: 'Your accountant must prepare formal accounts first — these are required for both Companies House and the CT600 filing.', deadline: 'Foundation for all year-end filings', link: 'https://www.gov.uk/annual-accounts', diy: false },
+      { phase: 'yearend', phaseLabel: null,                                       title: 'Annual Accounts (Companies House)',         desc: 'Full statutory accounts must be filed at Companies House — CICs cannot use the simplified micro-entity format.', deadline: '9 months after year end', link: 'https://www.gov.uk/file-your-company-annual-accounts', diy: false },
+      { phase: 'yearend', phaseLabel: null,                                       title: 'Company Tax Return (CT600)',                desc: 'Filed with HMRC alongside your statutory accounts to report profits and confirm your Corporation Tax position.', deadline: '12 months after year end', link: 'https://www.gov.uk/company-tax-returns', diy: false },
+      { phase: 'yearend', phaseLabel: null,                                       title: 'CIC Annual Report (CIC34)',                 desc: 'Unique to CICs — this report must be submitted to the CIC Regulator alongside your accounts. It covers your community activities, stakeholder engagement, and director pay.', deadline: 'Annually with accounts', link: 'https://www.gov.uk/government/organisations/office-of-the-regulator-of-community-interest-companies', diy: false },
+      { phase: 'annual',  phaseLabel: '③ Also Every Year — As a Director',      title: 'Director\'s Personal Self Assessment',     desc: 'CIC directors who receive salary or other benefits must file a personal Self Assessment return each year.', deadline: '31 January each year', link: 'https://www.gov.uk/self-assessment-tax-returns', diy: true },
+    ],
+    docs: [
+      { title: 'Community Interest Statement', desc: 'Filed at registration to confirm community benefit. Must demonstrate ongoing community purpose each year.' },
+      { title: 'Asset Lock Documentation', desc: 'Confirms that company assets are locked for community use and cannot be distributed privately.' },
+      { title: 'CIC Regulator Registration', desc: 'Your CIC must be registered with both Companies House and the CIC Regulator.' },
+    ]
+  }
+};
+
+const funding = {
+  retail:       [
+    { badge: 'Grant', title: 'UK Shared Prosperity Fund', desc: 'Up to £100K for high street and retail businesses in eligible local authority areas. Check if your area qualifies.', link: 'https://www.gov.uk/government/publications/uk-shared-prosperity-fund-prospectus' },
+    { badge: 'Loan',  title: 'Start Up Loans (British Business Bank)', desc: 'Government-backed personal loan of £500–£25,000 at 6% fixed interest, plus free mentoring support.', link: 'https://www.startuploans.co.uk' },
+  ],
+  hospitality:  [
+    { badge: 'Relief', title: 'Business Rates Relief', desc: 'Hospitality businesses may qualify for Retail, Hospitality and Leisure Relief. Check with your local council.', link: 'https://www.gov.uk/apply-for-business-rate-relief' },
+    { badge: 'Loan',   title: 'British Business Bank Finance', desc: 'A range of backed loans and equity products for small hospitality and leisure businesses.', link: 'https://www.british-business-bank.co.uk' },
+  ],
+  tech:         [
+    { badge: 'Grant', title: 'Innovate UK Smart Grants', desc: 'Grants of £25K–£500K for game-changing and innovative technology projects. Highly competitive.', link: 'https://www.ukri.org/councils/innovate-uk' },
+    { badge: 'Tax',   title: 'R&D Tax Relief / Credit', desc: 'Claim significant Corporation Tax relief on qualifying research and development activities. One of the most valuable reliefs for tech businesses.', link: 'https://www.gov.uk/guidance/corporation-tax-research-and-development-rd-relief' },
+    { badge: 'Invest',title: 'SEIS & EIS Investment Schemes', desc: 'Attract early-stage investment with government-backed tax reliefs for investors (Seed Enterprise Investment Scheme / EIS).', link: 'https://www.gov.uk/guidance/venture-capital-schemes-apply-for-the-enterprise-investment-scheme' },
+  ],
+  creative:     [
+    { badge: 'Grant', title: 'Arts Council England', desc: 'Project grants and National Lottery funding for creative businesses, individuals, and organisations.', link: 'https://www.artscouncil.org.uk/funding' },
+    { badge: 'Tax',   title: 'Creative Industry Tax Reliefs', desc: 'Specific tax reliefs exist for film, TV, animation, video games, and theatre productions.', link: 'https://www.gov.uk/guidance/corporation-tax-creative-industry-tax-reliefs' },
+  ],
+  construction: [
+    { badge: 'Grant', title: 'CITB Levy Grants', desc: 'Training and skills grants for construction businesses registered with the Construction Industry Training Board.', link: 'https://www.citb.co.uk/levy-grants' },
+    { badge: 'Tax',   title: 'Annual Investment Allowance', desc: 'Claim 100% tax relief on qualifying plant and machinery up to £1 million per year.', link: 'https://www.gov.uk/capital-allowances/annual-investment-allowance' },
+  ],
+  professional: [
+    { badge: 'Loan',  title: 'Start Up Loans', desc: '£500–£25,000 at 6% fixed rate for early-stage professional services businesses, including 12 months of free mentoring.', link: 'https://www.startuploans.co.uk' },
+    { badge: 'Grant', title: 'Growth Hubs (Local Enterprise Partnerships)', desc: 'Free or subsidised business support and match-funded grants available through your regional Growth Hub.', link: 'https://www.lepnetwork.net/local-growth-hub-contacts' },
+  ],
+  health:       [
+    { badge: 'Grant', title: 'Innovate UK Health & Life Sciences Grants', desc: 'Grants for health innovation, medical devices, digital health, and life sciences projects.', link: 'https://www.ukri.org/councils/innovate-uk' },
+    { badge: 'Supply',title: 'NHS Supply Chain Registration', desc: 'Register as an NHS supplier — free to apply and gives access to a large public sector market.', link: 'https://www.supplychain.nhs.uk' },
+  ],
+  manufacturing:[
+    { badge: 'Grant', title: 'Made Smarter Programme', desc: 'Grants up to £20K for adoption of industrial digital technology in manufacturing SMEs.', link: 'https://www.madesmarter.uk' },
+    { badge: 'Tax',   title: 'R&D Tax Credits for Manufacturing', desc: 'Claim Corporation Tax relief on process innovation, materials research, and engineering development.', link: 'https://www.gov.uk/guidance/corporation-tax-research-and-development-rd-relief' },
+  ],
+  agriculture:  [
+    { badge: 'Grant', title: 'Sustainable Farming Incentive (SFI)', desc: 'Annual payments for adopting sustainable farming practices. Part of the replacement for EU CAP payments.', link: 'https://www.gov.uk/government/collections/sustainable-farming-incentive-guidance' },
+    { badge: 'Grant', title: 'Farming Investment Fund', desc: 'Grants for equipment, technology, and farm infrastructure to improve productivity and sustainability.', link: 'https://www.gov.uk/guidance/farming-investment-fund' },
+  ],
+  other:        [
+    { badge: 'Loan',  title: 'Start Up Loans', desc: 'Government-backed £500–£25,000 for new businesses of any type, plus free mentoring support.', link: 'https://www.startuploans.co.uk' },
+    { badge: 'Grant', title: 'Growth Hubs', desc: 'Find your local Growth Hub for free business support, advice, and match-funded grant opportunities.', link: 'https://www.lepnetwork.net/local-growth-hub-contacts' },
+    { badge: 'Tax',   title: 'Employment Allowance', desc: 'Reduce your employer\'s NI bill by up to £5,000 per year if you pay employees.', link: 'https://www.gov.uk/employment-allowance' },
+  ]
+};
+
+
+// ── LOGIC ────────────────────────────────────────────────────────────────
+
+function checkVAT() {
+  const income = parseFloat(document.getElementById('income').value) || 0;
+  const hint = document.getElementById('vatHint');
+  hint.classList.toggle('show', income >= 80000);
+}
+
+function makeItem(stepNum, t) {
+  const diyBadge = t.diy === true
+    ? '<span style="display:inline-block;margin-top:6px;background:#dcfce7;color:#166534;font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;letter-spacing:.3px">✓ Can DIY</span>'
+    : t.diy === false
+    ? '<span style="display:inline-block;margin-top:6px;background:#fee2e2;color:#991b1b;font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;letter-spacing:.3px">⚠ Accountant Advised</span>'
+    : '';
+  const link = t.link ? `<a class="gov-link" href="${t.link}" target="_blank">Verify at gov.uk</a>` : '';
+  const dl = t.deadline ? `<span class="deadline">📅 ${t.deadline}</span>` : '';
+  return `<div class="item-row"><div class="item-num">${stepNum}</div><div class="item-content"><strong>${t.title}</strong><span>${t.desc}</span><br>${dl} ${diyBadge} ${link}</div></div>`;
+}
+
+function renderTaxItems(taxes) {
+  const phaseColors = {
+    setup:   'phase-first',
+    yearend: 'phase-setup',
+    annual:  'phase-annual',
+    ongoing: 'phase-ongoing',
+    urgent:  'phase-urgent',
+  };
+  let html = '';
+  let globalStep = 0;
+  taxes.forEach((t) => {
+    if (t.phaseLabel) {
+      const cls = phaseColors[t.phase] || 'phase-annual';
+      html += `<div class="step-phase"><span class="step-phase-label ${cls}">${t.phaseLabel}</span><div class="step-phase-line"></div></div>`;
+    }
+    globalStep++;
+    html += makeItem(globalStep, t);
+  });
+  return html;
+}
+
+function makeDoc(n, d) {
+  return `<div class="item-row"><div class="item-num">${n}</div><div class="item-content"><strong>${d.title}</strong><span>${d.desc}</span></div></div>`;
+}
+
+function makeFunding(f) {
+  return `<div class="funding-row"><span class="funding-badge">${f.badge}</span><div><strong>${f.title}</strong><span>${f.desc}</span><br><a href="${f.link}" target="_blank">Find out more at gov.uk</a></div></div>`;
+}
+
+
+function showResults() {
+  const btype    = document.getElementById('bizType').value;
+  const ind      = document.getElementById('industry').value;
+  const income   = parseFloat(document.getElementById('income').value) || 0;
+  const location = document.getElementById('location').value.trim();
+
+  if (!btype || !ind || !income) {
+    alert('Please fill in your business type, industry and turnover to get your personalised checklist.');
+    return;
+  }
+  if (!location) {
+    alert('Please enter your location so we can find accountants near you.');
+    document.getElementById('location').focus();
+    return;
+  }
+
+  const p = profiles[btype];
+
+  // Pills
+  document.getElementById('pillBiz').textContent    = p.label;
+  document.getElementById('pillIncome').textContent = '£' + income.toLocaleString('en-GB') + '/yr';
+  const locPill = document.getElementById('pillLocation');
+  if (location) {
+    locPill.textContent = '📍 ' + location;
+    locPill.style.display = 'inline-block';
+  } else {
+    locPill.style.display = 'none';
+  }
+
+  // VAT
+  const vatTax = income >= 90000 ? [{ phase: 'urgent', phaseLabel: '⚠ Urgent — VAT Threshold Exceeded', title:'VAT Registration & Quarterly Returns', desc:'Your turnover exceeds the £90,000 threshold — VAT registration is mandatory. You must register immediately and file quarterly VAT returns via Making Tax Digital-compatible software.', deadline:'Register immediately — penalties apply for late registration', link:'https://www.gov.uk/vat-registration', diy:false }] : [];
+  const vatDoc = income >= 85000 ? [{ title:'VAT Registration (HMRC)', desc:'Register for VAT at gov.uk. You\'ll receive a VAT number to display on invoices and must charge VAT to customers.' }] : [];
+
+  // Accountant verdict
+  const needsAcc = p.needsAcc || income > 100000;
+  const v = document.getElementById('accVerdict');
+  v.className = 'acc-verdict ' + (needsAcc ? 'needs-acc' : 'can-diy');
+  document.getElementById('avIcon').textContent  = needsAcc ? '⚠️' : '✅';
+  document.getElementById('avTitle').textContent = needsAcc
+    ? 'We recommend getting professional help for your business type'
+    : 'Many people in your position manage this themselves';
+  document.getElementById('avDesc').textContent  = needsAcc
+    ? `A ${p.label} has more complex filing obligations (including statutory accounts and multiple returns). Mistakes can result in penalties from both HMRC and Companies House. An accountant will typically pay for themselves through tax savings and penalty avoidance.`
+    : `Based on what you've told us, your tax obligations are relatively straightforward. With good record-keeping and our plain-English guidance, many ${p.label}s complete their own returns. However, your situation may differ — the guidance below is general only.`;
+  document.getElementById('avNote').textContent  = needsAcc
+    ? 'Always remember: this guidance is general. Your specific situation may have additional complexities not covered here.'
+    : 'Even DIY-friendly returns benefit from a professional review in year one. Many accountants offer a one-off check at a fixed fee.';
+
+  // Tax returns — ordered with phase labels
+  const allTaxes = [...p.taxes, ...vatTax];
+  document.getElementById('taxBody').innerHTML = renderTaxItems(allTaxes);
+  const hasDiy = allTaxes.some(t => t.diy === false);
+  const taxTagEl = document.getElementById('taxTag');
+  taxTagEl.textContent  = hasDiy ? 'Accountant Advised' : 'DIY Possible';
+  taxTagEl.className    = 'rb-tag ' + (hasDiy ? 'tag-amber' : 'tag-green');
+
+  // Documents
+  const allDocs = [...p.docs, ...vatDoc];
+  document.getElementById('docsBody').innerHTML  = allDocs.map((d, i) => makeDoc(i+1, d)).join('');
+
+  // Funding
+  const funds = (funding[ind] || funding.other);
+  document.getElementById('fundingBody').innerHTML = funds.map(f => makeFunding(f)).join('');
+
+  // Local accountant Maps search
+  const industryLabels = {
+    retail:'retail accountant', hospitality:'hospitality accountant', tech:'tech startup accountant',
+    creative:'creative freelancer accountant', construction:'construction CIS accountant',
+    professional:'professional services accountant', health:'health business accountant',
+    manufacturing:'manufacturing accountant', agriculture:'farming accountant', other:'small business accountant'
+  };
+  const bizLabels = {
+    sole_trader:'sole trader', limited:'limited company', partnership:'partnership',
+    llp:'LLP', freelancer:'freelancer contractor', cic:'CIC community interest company'
+  };
+  const indTerm  = industryLabels[ind]  || 'small business accountant';
+  const bizTerm  = bizLabels[btype]     || 'small business';
+  const query    = `${bizTerm} ${indTerm} near ${location}`;
+  const mapsURL  = `https://www.google.com/maps/search/${encodeURIComponent(query)}`;
+
+  document.getElementById('lsQueryPreview').innerHTML = `🔍 "<strong>${query}</strong>"`;
+  const btn = document.getElementById('lsBtn');
+  btn.href = mapsURL;
+  btn.textContent = `Find accountants near ${location} on Google Maps →`;
+
+  // Show
+  const r = document.getElementById('results');
+  r.classList.add('show');
+  setTimeout(() => r.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+}
+</script>
+</body>
+</html>
